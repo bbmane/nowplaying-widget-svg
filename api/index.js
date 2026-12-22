@@ -605,6 +605,10 @@ function buildSvg({ width, height, backgroundColor, borderRadius, barColor, text
   const coverSize = computeCoverSize(height);
   const barsHtml = generateBars(60);
   const artistFontSize = fontSize + 3;
+    // Ogni copia è larga almeno 48px (il padding), quindi bastano sempre a riempire la riga
+  const copies = Math.ceil(width / 48) + 1;
+  const songHtml = `<div class="song">${trackName}</div>`
+    + `<div class="song" aria-hidden="true">${trackName}</div>`.repeat(copies - 1);
 
   const coverImg = `<img src="${albumArt}" width="${coverSize}" height="${coverSize}" class="cover" />`;
   const coverBlock = trackUrl
@@ -691,7 +695,7 @@ function buildSvg({ width, height, backgroundColor, borderRadius, barColor, text
 
           @keyframes marquee {
             0%   { transform: translateX(0); }
-            100% { transform: translateX(-33.3333%); }
+            100% { transform: translateX(-${(100 / copies).toFixed(4)}%); }
           }
 
           #bars {
@@ -723,11 +727,7 @@ function buildSvg({ width, height, backgroundColor, borderRadius, barColor, text
           <div class="text-container">
             <div class="artist"><span class="artist-name">${artistName}</span></div>
 
-            <div class="song-container animate">
-              <div class="song">${trackName}</div>
-              <div class="song" aria-hidden="true">${trackName}</div>
-              <div class="song" aria-hidden="true">${trackName}</div>
-            </div>
+            <div class="song-container animate">${songHtml}</div>
 
             ${isPlaying ? `<div id="bars">${barsHtml}</div>` : ''}
           </div>
