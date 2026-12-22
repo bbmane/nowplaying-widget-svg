@@ -657,8 +657,18 @@ function buildSvg({ width, height, backgroundColor, borderRadius, barColor, text
             margin-bottom: 8px;
             white-space: nowrap;
             overflow: hidden;
-            text-overflow: ellipsis;
             text-align: center;
+            container-type: inline-size;
+          }
+
+          .artist-name {
+            display: inline-block;
+            animation: pingpong 6s ease-in-out infinite alternate;
+          }
+
+          @keyframes pingpong {
+            0%, 15%   { transform: translateX(0); }
+            85%, 100% { transform: translateX(min(0px, calc(100cqw - 100%))); }
           }
 
           .song-container {
@@ -711,7 +721,7 @@ function buildSvg({ width, height, backgroundColor, borderRadius, barColor, text
           ${coverBlock}
 
           <div class="text-container">
-            <div class="artist">${artistName}</div>
+            <div class="artist"><span class="artist-name">${artistName}</span></div>
 
             <div class="song-container animate">
               <div class="song">${trackName}</div>
